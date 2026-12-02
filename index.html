@@ -2169,7 +2169,7 @@ body {
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
-    touch-action: pan-y;
+    touch-action: auto;
     scrollbar-gutter: stable;
     padding-right: 4px;
 }
@@ -3338,6 +3338,39 @@ body {
 .tile-radio .andere-entry:hover .andere-entry-image {
     transform: none;
     filter: brightness(.92);
+}
+  /* =========================================
+   DIE ANDERE / TOUCH IN BEIDE RICHTUNGEN
+========================================= */
+
+/* Horizontale Hauptnavigation */
+.andere-grid {
+    touch-action: auto;
+}
+
+/* Vertikale Beitragslisten */
+.tile-press-group .andere-stack {
+    touch-action: auto;
+    overscroll-behavior-y: contain;
+}
+
+/* Bildkarten */
+.tile-press-group .andere-entry {
+    touch-action: auto;
+}
+
+/* Bilder selbst */
+.tile-press-group .andere-entry-image {
+    touch-action: auto;
+
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Verhindert das native Ziehen von Bildern */
+.tile-press-group img {
+    -webkit-user-drag: none;
 }
 </style>
 </head>
