@@ -624,9 +624,10 @@ body {
 
 .andere-tile {
     flex: 0 0 auto;
-    width: min(320px, 78vw);
-    height: 58vh;
-    height: 58dvh;
+
+    width: min(360px, 82vw);
+    height: 62vh;
+    height: 62dvh;
 
     scroll-snap-align: start;
     border: 1px solid rgba(0,0,0,.5);
@@ -3007,41 +3008,6 @@ body {
     color: #111;
 }
 
-.andere-stack-buttons {
-    display: flex;
-    gap: 7px;
-}
-
-.andere-stack-btn {
-    width: 32px;
-    height: 32px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border: 1px solid #111;
-    background: transparent;
-    color: #111;
-
-    font-size: 17px;
-    cursor: pointer;
-}
-
-.andere-stack-btn:hover:not(:disabled) {
-    background: #111;
-    color: #fff;
-}
-
-.andere-stack-btn:disabled {
-    opacity: .3;
-    cursor: default;
-}
-
-.andere-stack-btn:focus-visible {
-    outline: 2px solid #111;
-    outline-offset: 3px;
-}
 
 /* Kleine Bildschirme */
 
@@ -3059,15 +3025,202 @@ body {
         margin-top: 6px;
     }
 
-    .andere-stack-btn {
-        width: 30px;
-        height: 30px;
     }
-}
 
 @media (prefers-reduced-motion: reduce) {
     .andere-stack {
         scroll-behavior: auto;
+    }
+}
+  /* =========================================
+   DIE ANDERE / GROSSE BILDKARTEN
+   MIT WEISSER BILDBESCHRIFTUNG
+========================================= */
+
+/* Hauptkacheln */
+
+.andere-tile {
+    width: min(360px, 82vw);
+    height: 62dvh;
+}
+
+/* Scrollbereich */
+
+.tile-press-group .andere-stack {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior: contain;
+}
+
+/* Jede Beitragskarte gleich gross */
+
+.tile-press-group .andere-entry {
+    position: relative;
+
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    overflow: hidden;
+
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+
+    background: #111;
+    color: #fff;
+}
+
+/* Bild füllt die gesamte Karte */
+
+.tile-press-group .andere-entry-image,
+.tile-press-group .andere-entry-image.logo-image {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+    object-fit: cover;
+
+    background: #111;
+}
+
+/* Logos vollständig anzeigen */
+
+.tile-press-group .andere-entry-image.logo-image {
+    object-fit: contain;
+    padding: 28px;
+    background: #f4f4f2;
+}
+
+/* Text direkt auf dem Bild */
+
+.tile-press-group .andere-entry-info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+
+    width: 100%;
+    max-height: 60%;
+    gap: 5px;
+
+    padding: 65px 17px 18px;
+
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,.92) 0%,
+        rgba(0,0,0,.65) 48%,
+        transparent 100%
+    );
+
+    color: #fff;
+    overflow-y: auto;
+}
+
+/* Titel */
+
+.tile-press-group .andere-entry-info strong {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+/* Beschreibung */
+
+.tile-press-group .andere-entry-info small {
+    color: rgba(255,255,255,.92);
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+/* Hover */
+
+.tile-press-group .andere-entry:hover .andere-entry-image {
+    transform: scale(1.035);
+    filter: brightness(.88);
+}
+
+/* Einheitliche mobile Kachelgrösse */
+
+@media (max-width: 800px) {
+    .andere-tile {
+        width: min(360px, 86vw);
+        height: 62dvh;
+    }
+}
+
+@media (max-width: 950px)
+       and (orientation: landscape)
+       and (max-height: 600px) {
+    .andere-tile {
+        width: min(360px, 48vw);
+        height: 62dvh;
+    }
+}
+  /* =========================================
+   THEMENÜBERSCHRIFT MIT ZÄHLER RECHTS
+========================================= */
+
+.tile-press-group .andere-stack-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 0;
+
+    margin: 0 0 20px;
+    padding: 0;
+
+    flex: 0 0 auto;
+}
+
+/* Überschrift links */
+
+.tile-press-group .andere-stack-nav .tile-label {
+    margin: 0;
+    flex-shrink: 1;
+}
+
+/* Zähler rechts */
+
+.tile-press-group .andere-stack-count {
+    margin-left: auto;
+
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .12em;
+
+    color: #111;
+    white-space: nowrap;
+}
+
+/* Auf kleinen Bildschirmen */
+
+@media (max-width: 800px) {
+    .tile-press-group .andere-stack-nav {
+        margin-bottom: 14px;
+    }
+
+    .tile-press-group .andere-stack-count {
+        font-size: 10px;
     }
 }
 </style>
@@ -3292,8 +3445,12 @@ body {
 
 
     <!-- 02 / PRESSE: BLOG -->
-    <div class="andere-tile tile-press-group">
+<div class="andere-tile tile-press-group">
+
+    <div class="andere-stack-nav">
         <span class="tile-label">presse: blog</span>
+        <span class="andere-stack-count">01 / 03</span>
+    </div>
 
         <div class="andere-stack">
 
@@ -3368,27 +3525,15 @@ body {
 <!-- ENDE PURPLE MELON -->
             </div>
 
-    <div class="andere-stack-nav">
-        <span class="andere-stack-count">01 / 03</span>
-
-        <div class="andere-stack-buttons">
-            <button type="button"
-                    class="andere-stack-btn"
-                    data-dir="-1"
-                    aria-label="Vorheriger Blogbeitrag">↑</button>
-
-            <button type="button"
-                    class="andere-stack-btn"
-                    data-dir="1"
-                    aria-label="Nächster Blogbeitrag">↓</button>
-        </div>
-    </div>
-
-</div>
+   </div>
 
     <!-- 03 / PRESSE: ARTIKEL -->
-    <div class="andere-tile tile-press-group">
+<div class="andere-tile tile-press-group">
+
+    <div class="andere-stack-nav">
         <span class="tile-label">presse: artikel</span>
+        <span class="andere-stack-count">01 / 02</span>
+    </div>
 
         <div class="andere-stack">
 
@@ -3439,21 +3584,7 @@ body {
             </a>
 
         </div>
-      <div class="andere-stack-nav">
-    <span class="andere-stack-count">01 / 02</span>
-
-    <div class="andere-stack-buttons">
-        <button type="button"
-                class="andere-stack-btn"
-                data-dir="-1"
-                aria-label="Vorheriger Artikel">↑</button>
-
-        <button type="button"
-                class="andere-stack-btn"
-                data-dir="1"
-                aria-label="Nächster Artikel">↓</button>
-    </div>
-</div>
+      
     </div>
 
 
@@ -3491,8 +3622,12 @@ body {
 
 
     <!-- 05 / LIVE -->
-    <div class="andere-tile tile-press-group">
+<div class="andere-tile tile-press-group">
+
+    <div class="andere-stack-nav">
         <span class="tile-label">live</span>
+        <span class="andere-stack-count">01 / 02</span>
+    </div>
 
         <div class="andere-stack">
 
@@ -3540,21 +3675,7 @@ body {
                 </span>
             </a>
 </div> <!-- Ende andere-stack -->
-        <div class="andere-stack-nav">
-    <span class="andere-stack-count">01 / 02</span>
-
-    <div class="andere-stack-buttons">
-        <button type="button"
-                class="andere-stack-btn"
-                data-dir="-1"
-                aria-label="Vorheriger Live-Beitrag">↑</button>
-
-        <button type="button"
-                class="andere-stack-btn"
-                data-dir="1"
-                aria-label="Nächster Live-Beitrag">↓</button>
-    </div>
-</div>
+        
     </div>
 
 
