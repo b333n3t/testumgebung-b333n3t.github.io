@@ -2831,6 +2831,63 @@ body {
         height: 110px;
     }
 }
+  /* =========================================
+   ÜBER MICH / VERTIKALES SCROLLEN
+========================================= */
+
+.andere-tile.tile-about {
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    min-height: 0;
+
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(17,17,17,.5) transparent;
+}
+
+/* Typewriter-Text darf vollständig wachsen */
+
+.tile-about #about-typewriter {
+    flex: 0 0 auto;
+    min-height: min-content;
+}
+
+/* Scrollbar für Chrome, Edge und Safari */
+
+.tile-about::-webkit-scrollbar {
+    width: 5px;
+}
+
+.tile-about::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.tile-about::-webkit-scrollbar-thumb {
+    background: rgba(17,17,17,.5);
+}
+
+/* Auf kleinen Bildschirmen etwas kompakter */
+
+@media (max-width: 800px) {
+
+    .tile-about {
+        padding: 16px;
+    }
+
+    .tile-about #about-typewriter .type-line {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .tile-about .about-emoji {
+        font-size: 28px;
+        margin-bottom: 16px;
+    }
+}
 </style>
 </head>
 
