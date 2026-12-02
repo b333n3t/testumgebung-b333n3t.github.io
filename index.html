@@ -607,7 +607,7 @@ body {
 
     -webkit-overflow-scrolling: touch;
 
-    touch-action: pan-x;
+    touch-action: auto;
 
     align-items: stretch;
 
@@ -2662,25 +2662,36 @@ body {
    DIE ANDERE / BILDBASIERTE THEMENKACHELN
 ========================================= */
 
+/* =========================================
+   VERTIKALES EINRASTEN DER BEITRÄGE
+========================================= */
+
 .andere-stack {
     display: flex;
     flex-direction: column;
-    gap: 14px;
 
     flex: 1 1 auto;
     min-height: 0;
+    width: 100%;
 
-    overflow-y: auto;
+    gap: 0;
+    padding: 0;
+
     overflow-x: hidden;
+    overflow-y: auto;
 
-    padding: 2px 5px 12px 0;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
 
     overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
     touch-action: pan-y;
 
-    scrollbar-width: thin;
-    scrollbar-color: rgba(17,17,17,.55) transparent;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.andere-stack::-webkit-scrollbar {
+    display: none;
 }
 
 /* Einzelne grosse Bildkarte */
@@ -2886,6 +2897,177 @@ body {
     .tile-about .about-emoji {
         font-size: 28px;
         margin-bottom: 16px;
+    }
+}
+  /* =========================================
+   GROSSE BILDKARTEN / EIN BEITRAG PRO SEITE
+========================================= */
+
+/* Alle Beitragskarten exakt gleich hoch */
+
+.andere-stack > .andere-entry {
+    flex: 0 0 100%;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+
+    border: 1px solid rgba(17,17,17,.65);
+    background: #111;
+    color: #fff;
+
+    overflow: hidden;
+}
+
+/* Bild nimmt den grössten Teil ein */
+
+.andere-stack > .andere-entry .andere-entry-image {
+    display: block;
+
+    width: 100%;
+    height: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+
+    object-fit: cover;
+    padding: 0;
+
+    background: #111;
+}
+
+/* Magazinlogos vollständig sichtbar */
+
+.andere-stack > .andere-entry .andere-entry-image.logo-image {
+    object-fit: contain;
+    padding: 24px;
+    background: #f4f4f2;
+}
+
+/* Text unten */
+
+.andere-stack > .andere-entry .andere-entry-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    flex: 0 0 auto;
+    max-height: 42%;
+
+    gap: 4px;
+    padding: 12px;
+
+    overflow-y: auto;
+
+    background: #171717;
+    color: #fff;
+}
+
+.andere-stack > .andere-entry .andere-entry-info strong {
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.andere-stack > .andere-entry .andere-entry-info small {
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+/* Hover */
+
+.andere-stack > .andere-entry:hover .andere-entry-image {
+    transform: scale(1.015);
+    filter: brightness(.9);
+}
+
+/* =========================================
+   PFEILE UND FORTSCHRITTSANZEIGE
+========================================= */
+
+.andere-stack-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex: 0 0 auto;
+
+    min-height: 42px;
+    margin-top: 10px;
+}
+
+.andere-stack-count {
+    font-size: 11px;
+    letter-spacing: .12em;
+    font-variant-numeric: tabular-nums;
+    color: #111;
+}
+
+.andere-stack-buttons {
+    display: flex;
+    gap: 7px;
+}
+
+.andere-stack-btn {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #111;
+    background: transparent;
+    color: #111;
+
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.andere-stack-btn:hover:not(:disabled) {
+    background: #111;
+    color: #fff;
+}
+
+.andere-stack-btn:disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+.andere-stack-btn:focus-visible {
+    outline: 2px solid #111;
+    outline-offset: 3px;
+}
+
+/* Kleine Bildschirme */
+
+@media (max-width: 800px) {
+    .andere-stack > .andere-entry .andere-entry-image.logo-image {
+        padding: 14px;
+    }
+
+    .andere-stack > .andere-entry .andere-entry-info {
+        padding: 9px;
+    }
+
+    .andere-stack-nav {
+        min-height: 36px;
+        margin-top: 6px;
+    }
+
+    .andere-stack-btn {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .andere-stack {
+        scroll-behavior: auto;
     }
 }
 </style>
@@ -3184,9 +3366,25 @@ body {
 </a>
 
 <!-- ENDE PURPLE MELON -->
+            </div>
+
+    <div class="andere-stack-nav">
+        <span class="andere-stack-count">01 / 03</span>
+
+        <div class="andere-stack-buttons">
+            <button type="button"
+                    class="andere-stack-btn"
+                    data-dir="-1"
+                    aria-label="Vorheriger Blogbeitrag">↑</button>
+
+            <button type="button"
+                    class="andere-stack-btn"
+                    data-dir="1"
+                    aria-label="Nächster Blogbeitrag">↓</button>
         </div>
     </div>
 
+</div>
 
     <!-- 03 / PRESSE: ARTIKEL -->
     <div class="andere-tile tile-press-group">
@@ -3241,6 +3439,21 @@ body {
             </a>
 
         </div>
+      <div class="andere-stack-nav">
+    <span class="andere-stack-count">01 / 02</span>
+
+    <div class="andere-stack-buttons">
+        <button type="button"
+                class="andere-stack-btn"
+                data-dir="-1"
+                aria-label="Vorheriger Artikel">↑</button>
+
+        <button type="button"
+                class="andere-stack-btn"
+                data-dir="1"
+                aria-label="Nächster Artikel">↓</button>
+    </div>
+</div>
     </div>
 
 
@@ -3326,8 +3539,22 @@ body {
                     <small>b3nn3t</small>
                 </span>
             </a>
+</div> <!-- Ende andere-stack -->
+        <div class="andere-stack-nav">
+    <span class="andere-stack-count">01 / 02</span>
 
-        </div>
+    <div class="andere-stack-buttons">
+        <button type="button"
+                class="andere-stack-btn"
+                data-dir="-1"
+                aria-label="Vorheriger Live-Beitrag">↑</button>
+
+        <button type="button"
+                class="andere-stack-btn"
+                data-dir="1"
+                aria-label="Nächster Live-Beitrag">↓</button>
+    </div>
+</div>
     </div>
 
 
@@ -4764,9 +4991,12 @@ function findScrollableAncestor(element) {
     */
 
     const scrollable =
-        element.closest(
-            ".termine-responsive, .andere-tile, .page-3-content"
-        );
+    element.closest(
+        ".andere-stack, " +
+        ".termine-responsive, " +
+        ".tile-about, " +
+        ".page-3-content"
+    );
 
     if (
         scrollable &&
@@ -5004,46 +5234,144 @@ if (videoModal) {
 
 }
 
-/* =========================================
-   DIE ANDERE / VERTIKALES SCROLLEN
-   INNERHALB DER THEMENKACHELN
+
+    /* =========================================
+   DIE ANDERE / VERTIKALE BEITRAGSNAVIGATION
 ========================================= */
 
-document.querySelectorAll(".andere-stack").forEach((stack) => {
+document.querySelectorAll(".tile-press-group").forEach((tile) => {
 
-    // Mausrad und vertikale Trackpad-Bewegung
+    const stack = tile.querySelector(".andere-stack");
+    const nav = tile.querySelector(".andere-stack-nav");
+
+    if (!stack || !nav) return;
+
+    const entries = Array.from(
+        stack.querySelectorAll(":scope > .andere-entry")
+    );
+
+    const counter = nav.querySelector(".andere-stack-count");
+    const up = nav.querySelector('[data-dir="-1"]');
+    const down = nav.querySelector('[data-dir="1"]');
+
+    if (!entries.length) return;
+
+    let currentIndex = 0;
+    let wheelLocked = false;
+
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    function updateNavigation() {
+
+        if (counter) {
+            counter.textContent =
+                `${String(currentIndex + 1).padStart(2, "0")} / ` +
+                `${String(entries.length).padStart(2, "0")}`;
+        }
+
+        if (up) {
+            up.disabled = currentIndex === 0;
+        }
+
+        if (down) {
+            down.disabled = currentIndex === entries.length - 1;
+        }
+
+    }
+
+    function goToEntry(index) {
+
+        currentIndex = Math.max(
+            0,
+            Math.min(entries.length - 1, index)
+        );
+
+        stack.scrollTo({
+            top: entries[currentIndex].offsetTop -
+                 entries[0].offsetTop,
+            behavior: reduceMotion ? "auto" : "smooth"
+        });
+
+        updateNavigation();
+
+    }
+
+    up?.addEventListener("click", () => {
+        goToEntry(currentIndex - 1);
+    });
+
+    down?.addEventListener("click", () => {
+        goToEntry(currentIndex + 1);
+    });
+
+    // Mausrad: genau ein Beitrag pro Scrollschritt.
     stack.addEventListener("wheel", (event) => {
 
-        // Horizontale Trackpad-Bewegung weiterhin
-        // an die horizontale Kachelreihe übergeben.
+        // Horizontale Trackpad-Gesten weiterreichen.
         if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
             return;
         }
 
-        // Verhindert einen Seitenwechsel über
-        // die bestehende Spalt-Navigation.
         event.preventDefault();
         event.stopPropagation();
 
-        // Innerhalb der Beitragsliste scrollen.
-        const delta = event.deltaMode === 1
-            ? event.deltaY * 16
-            : event.deltaMode === 2
-                ? event.deltaY * stack.clientHeight
-                : event.deltaY;
+        if (wheelLocked || event.deltaY === 0) return;
 
-        stack.scrollTop += delta;
+        const direction = Math.sign(event.deltaY);
+        const nextIndex = Math.max(
+            0,
+            Math.min(entries.length - 1, currentIndex + direction)
+        );
+
+        if (nextIndex === currentIndex) return;
+
+        wheelLocked = true;
+        goToEntry(nextIndex);
+
+        // Verhindert mehrfaches Blättern durch einen
+        // einzelnen Mausrad- oder Trackpad-Impuls.
+        window.setTimeout(() => {
+            wheelLocked = false;
+        }, 450);
 
     }, { passive: false });
 
-
-    // Touch: natives vertikales Scrollen behalten,
-    // aber die globale Seitenwechsel-Geste stoppen.
+    // Touch: vertikal innerhalb der Liste scrollen.
+    // Die globale Spalt-Navigation nicht auslösen.
     stack.addEventListener("touchmove", (event) => {
-
         event.stopPropagation();
+    }, { passive: true });
+
+    // Zähler auch nach Touch-Scrollen aktualisieren.
+    let scrollUpdateScheduled = false;
+
+    stack.addEventListener("scroll", () => {
+
+        if (scrollUpdateScheduled) return;
+        scrollUpdateScheduled = true;
+
+        requestAnimationFrame(() => {
+            scrollUpdateScheduled = false;
+
+            const step = entries[0].getBoundingClientRect().height;
+            if (step <= 0) return;
+
+            currentIndex = Math.max(
+                0,
+                Math.min(
+                    entries.length - 1,
+                    Math.round(stack.scrollTop / step)
+                )
+            );
+
+            updateNavigation();
+        });
 
     }, { passive: true });
+
+    updateNavigation();
 
 });
 /* =========================================================
@@ -5734,11 +6062,16 @@ function flushWheelDelta() {
 
 }
 
-
 window.addEventListener(
     "wheel",
     (event) => {
-
+// Beitragslisten steuern ihr Mausrad selbst.
+if (
+    event.target instanceof Element &&
+    event.target.closest(".tile-press-group .andere-stack")
+) {
+    return;
+}
         /*
             Modal offen: nichts scrollen,
             keine Seiten-Navigation auslösen.
@@ -5825,8 +6158,9 @@ window.addEventListener(
 window.addEventListener(
     "keydown",
     (event) => {
-
-
+        // Interaktive Elemente behalten ihre
+        // eigene Tastaturbedienung.
+        
         /*
             MODAL OFFEN
 
@@ -5845,7 +6179,15 @@ window.addEventListener(
             return;
 
         }
-
+if (
+            event.target instanceof Element &&
+            event.target.closest(
+                "button, a, input, textarea, select, " +
+                ".andere-stack, .tile-about, .termine-responsive"
+            )
+        ) {
+            return;
+        }
 
         /*
             NACH UNTEN
@@ -6021,6 +6363,15 @@ window.addEventListener(
             angekommen ist, darf die Seiten-Geste
             übernehmen.
         */
+              // Vertikale Gesten innerhalb der Themenlisten
+        // gehören ausschliesslich zur Beitragsnavigation.
+        if (
+            event.target instanceof Element &&
+            event.target.closest(".andere-stack, .tile-about")
+        ) {
+            touchLastY = touch.clientY;
+            return;
+        }
         const touchScrollable =
             findScrollableAncestor(event.target);
 
