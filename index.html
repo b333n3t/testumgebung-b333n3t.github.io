@@ -624,22 +624,19 @@ body {
 
 .andere-tile {
     flex: 0 0 auto;
-
-    width: min(360px, 78vw);
+    width: min(320px, 78vw);
+    height: 58vh;
+    height: 58dvh;
 
     scroll-snap-align: start;
-
     border: 1px solid rgba(0,0,0,.5);
-
-    padding: 25px;
+    padding: 20px;
 
     display: flex;
-
     flex-direction: column;
 
-    height: 62vh;
-
-    overflow-y: auto;
+    min-height: 0;
+    overflow: hidden;
 }
 
 /* =========================================================
@@ -2661,7 +2658,179 @@ body {
         top: calc(50% + 26px);
     }
 }
+/* =========================================
+   DIE ANDERE / BILDBASIERTE THEMENKACHELN
+========================================= */
 
+.andere-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    flex: 1 1 auto;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 2px 5px 12px 0;
+
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(17,17,17,.55) transparent;
+}
+
+/* Einzelne grosse Bildkarte */
+
+.andere-entry {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+
+    color: #111;
+    text-decoration: none;
+
+    border: 1px solid rgba(17,17,17,.65);
+    background: #e8e8e5;
+
+    overflow: hidden;
+    cursor: pointer;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+/* Grosses Bild */
+
+.andere-entry-image {
+    display: block;
+    width: 100%;
+    height: 160px;
+
+    object-fit: cover;
+    background: #e8e8e5;
+
+    transition:
+        transform .35s ease,
+        filter .35s ease;
+}
+
+/* Magazin-Logos vollständig zeigen */
+
+.andere-entry-image.logo-image {
+    object-fit: contain;
+    padding: 22px 38px;
+    background: #f4f4f2;
+}
+
+/* Radio-Cover */
+
+.andere-entry-image.contain-image {
+    object-fit: contain;
+    background: #111;
+}
+
+/* Text unter dem Bild */
+
+.andere-entry-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    padding: 12px 13px 14px;
+    min-width: 0;
+}
+
+.andere-entry-info strong {
+    font-size: 14px;
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+.andere-entry-info small {
+    font-size: 11px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+/* Hover */
+
+.andere-entry:hover {
+    border-color: #111;
+    box-shadow: 0 5px 14px rgba(0,0,0,.16);
+}
+
+.andere-entry:hover .andere-entry-image {
+    transform: scale(1.025);
+    filter: brightness(.88);
+}
+
+.andere-entry:focus-visible {
+    outline: 2px solid #111;
+    outline-offset: -3px;
+}
+
+/* Radio */
+
+.andere-entry-button {
+    appearance: none;
+    font: inherit;
+    text-align: left;
+    padding: 0;
+}
+
+.andere-entry-button.is-playing {
+    border-color: #ffb46f;
+}
+
+.radio-play-state {
+    font-weight: 700;
+}
+
+/* Scrollbar */
+
+.andere-stack::-webkit-scrollbar {
+    width: 5px;
+}
+
+.andere-stack::-webkit-scrollbar-thumb {
+    background: rgba(17,17,17,.55);
+}
+
+/* Mobile */
+
+@media (max-width: 800px) {
+    .andere-tile {
+        width: min(320px, 82vw);
+        height: 58dvh;
+    }
+
+    .andere-entry-image {
+        height: 145px;
+    }
+}
+
+@media (max-width: 950px)
+       and (orientation: landscape)
+       and (max-height: 600px) {
+
+    .andere-tile {
+        width: min(320px, 42vw);
+        height: 58dvh;
+    }
+
+    .andere-entry-image {
+        height: 110px;
+    }
+}
 </style>
 </head>
 
@@ -2862,467 +3031,341 @@ body {
 
         </div>
 
-        <div class="andere-grid">
+       <div class="andere-grid">
 
-            <!-- KACHEL 01 – ÜBER MICH -->
+    <!-- 01 / ÜBER MICH -->
+    <div class="andere-tile tile-about">
+        <span class="tile-label">über mich</span>
 
-            <div class="andere-tile tile-about">
+        <h1 class="about-emoji">( ◡́.◡̀)(^◡^ )</h1>
 
-                <span class="tile-label">
-                    über mich
-                </span>
-
-                <h1 class="about-emoji">
-                    ( ◡́.◡̀)(^◡^ )
-                </h1>
-
-                <div id="about-typewriter">
-                    <p class="no-gap type-line" data-full="hallo ich bin b3nn3t, anfang 20 und künstler (oder so) aus st. gallen."></p>
-                    <p class="type-line" data-full="++ich gib ratschläge, die ich eigentlich selber bräuchte."></p>
-                    <p class="type-line" data-full="irgendjemandem wirds schon helfen so yk. :p"></p>
-                    <p class="type-line" data-full="liebe grüsse &lt;333³³33³"></p>
-                </div>
-
-            </div>
-<!-- =========================================
-     KACHEL 02 – PRESSE: BLOG / MUSIC FOR ALL
-========================================= -->
-
-<div class="andere-tile tile-press">
-
-    <span class="tile-label">
-        PRESSE: BLOG
-    </span>
-
-    <a
-        class="card card-article press-logo-card"
-        id="article-musicforall"
-        href="https://musicforall.com.br/conheca-o-introspectivo-single-schotter-de-b3nn3t/"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Music for All – Artikel über SCHOTTER öffnen"
-    >
-
-        <img
-            class="thumb press-logo-image"
-            src="assets/presse/musicforall-logo.png"
-            alt="Music for All Logo"
-            loading="lazy"
-            decoding="async"
-        >
-
-        <div class="article-overlay">
-
-            <span class="article-label">
-                Music for All
-            </span>
-
-            <small class="article-meta">
-                Entdecken Sie die introspektive Single
-                „SCHOTTER“ von b3nn3t.
-            </small>
-
+        <div id="about-typewriter">
+            <p class="no-gap type-line"
+               data-full="hallo ich bin b3nn3t, anfang 20 und künstler (oder so) aus st. gallen."></p>
+            <p class="type-line"
+               data-full="++ich gib ratschläge, die ich eigentlich selber bräuchte."></p>
+            <p class="type-line"
+               data-full="irgendjemandem wirds schon helfen so yk. :p"></p>
+            <p class="type-line"
+               data-full="liebe grüsse &lt;333³³33³"></p>
         </div>
+    </div>
 
-    </a>
 
-</div>
+    <!-- 02 / PRESSE: BLOG -->
+    <div class="andere-tile tile-press-group">
+        <span class="tile-label">presse: blog</span>
 
+        <div class="andere-stack">
 
-<!-- =========================================
-     KACHEL 03 – PRESSE: BLOG / FREIM TV
-========================================= -->
-
-<div class="andere-tile tile-press">
-
-    <span class="tile-label">
-        PRESSE: BLOG
-    </span>
-
-    <a
-        class="card card-article press-logo-card"
-        id="article-freim"
-        href="https://freim.tv/umatt-b3nn3t-y-dark-lo-tres-propuestas-que-exploran-los-extremos-del-punk-y-el-hip-hop/"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="FREIM TV – Artikel über mfg öffnen"
-    >
-
-        <img
-            class="thumb press-logo-image"
-            src="assets/presse/freimTv.jpg"
-            alt="FREIM TV Logo"
-            loading="lazy"
-            decoding="async"
-        >
-
-        <div class="article-overlay">
-
-            <span class="article-label">
-                FREIM TV
-            </span>
-
-            <small class="article-meta">
-                zu „mfg“
-            </small>
-
-        </div>
-
-    </a>
-
-</div>
-
-<!-- ENDE DER BEIDEN BLOG-KACHELN -->
-          
-<!-- KACHEL 03 – PRESSE: ARTIKEL / FOXFIRE MAGAZINE -->
-
-<div class="andere-tile tile-press">
-
-    <span class="tile-label">
-        PRESSE: ARTIKEL
-    </span>
-
-    <a
-        class="card card-article"
-        id="article-foxfire"
-        href="https://www.foxfiremagazine.com/2026/11/b3nn3t-capture-beautiful-mess-of-youth.html"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Foxfire Magazine – Artikel über b3nn3t"
-    >
-
-        <img
-            class="thumb"
-            src="assets/presse/foxfiremagazine.jpg"
-            alt="Foxfire Magazine – b3nn3t, November 2026"
-            loading="lazy"
-            decoding="async"
-            sizes="(max-width: 820px) 100vw, 350px"
-        >
-
-        <div class="article-overlay">
-
-            <span class="article-label">
-                Foxfire Magazine - November 2026
-            </span>
-
-            <small class="article-meta">
-                capture the beautiful mess of youth in recent release wegwerfkamera.
-            </small>
-
-        </div>
-
-    </a>
-
-</div>
-
-<!-- ENDE KACHEL 03 – FOXFIRE MAGAZINE -->
-
-            <!-- KACHEL 04 – RADIO -->
-
-            <div class="andere-tile tile-press">
-
-                <span class="tile-label">
-                    radio
-                </span>
-
-                <button
-                    class="card card-article radio-card"
-                    id="article-radio"
-                    type="button"
-                    aria-label="The Weekly Catch – Radio Feature abspielen"
-                >
-
-                    <img
-                        class="thumb"
-                        src="assets/radio/weekly-catch-small.webp"
-                        alt="The Weekly Catch – Cover"
-                        width="177"
-                        height="122"
-                        loading="lazy"
-                        decoding="async"
-                        sizes="(max-width: 820px) 100vw, 350px"
-                    >
-
-                    <div class="article-overlay">
-                        <span class="article-label">
-                            The Weekly Catch
-                        </span>
-                        <small class="article-meta">
-                            KSKQ 89.5 FM · 2. September 2026
-                        </small>
-                    </div>
-
-                    <span class="play-label">
-                        desigual
-                    </span>
-
-                    <small>
-                        
-                    </small>
-
-                </button>
-
-            </div>
-
-
-            <!-- KACHEL 05 – PRESSE: WINTERTHUR -->
-
-            <div class="andere-tile tile-press">
-
-                <span class="tile-label">
-                    presse:winterthur
-                </span>
-
-                <a
-                    class="card card-article"
-                    id="article1"
-                    href="https://musikfestwochen.ch/acts/b3nn3t/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="51.WINTERTHURER MUSIKWOCHEN"
-                >
-
-                    <img
-                        class="thumb"
-                        src="assets/gesehen/reel-winti.avif"
-                        alt="51.WINTERTHURER MUSIKWOCHEN"
-                        width="960"
-                        height="540"
-                        loading="lazy"
-                        decoding="async"
-                        sizes="(max-width: 820px) 100vw, 350px"
-                    >
-
-                    <div class="article-overlay">
-                        <span class="article-label"></span>
-                        <small class="article-meta"></small>
-                    </div>
-
-                    <span class="play-label">
-                        
-                    </span>
-
-                    <small>
-                        51.WINTERTHURER MUSIKWOCHEN
-                    </small>
-
-                </a>
-
-            </div>
-
-
-            <!-- KACHEL 06 – PRESSE: ARTIKEL -->
-
-            <div class="andere-tile tile-press">
-
-                <span class="tile-label">
-                    presse:artikel
-                </span>
-
-                <a
-                    class="card card-article"
-                    id="article2"
-                    href="https://frontstage-magazine.de/2026/04/15/b3nn3t-veroeffentlicht-neue-single-3-4-zwischen-leere-melancholie-und-moderner-indie-aesthetik/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Artikel - Frontstage"
-                >
-
-                    <img
-                        class="thumb"
-                        src="assets/gesehen/reel8.avif"
-                        alt="Artikel Frontstage"
-                        width="960"
-                        height="540"
-                        loading="lazy"
-                        decoding="async"
-                        sizes="(max-width: 820px) 100vw, 350px"
-                    >
-
-                    <div class="article-overlay">
-                        <span class="article-label">
-                            Frontstage
-                        </span>
-                        <small class="article-meta">
-                            Magazine - April 2026
-                        </small>
-                    </div>
-
-                    <span class="play-label">
-                       
-                    </span>
-
-                    <small>
-                        
-                    </small>
-
-                </a>
-
-            </div>
-
-
-            <!-- KACHEL 07 – PRESSE: STADTKONZERTE -->
-
-            <div class="andere-tile tile-press">
-
-                <span class="tile-label">
-                    presse:stadtkonzerte
-                </span>
-
-                <a
-                    class="card card-article stadtkonzerte-card"
-                    id="article3"
-                    href="https://stadtkonzerte.ch/artists/b3nn3t"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Stadtkonzerte – b3nn3t"
-                >
-
-                    <img
-                        class="thumb stadtkonzerte-thumb"
-                        src="/assets/presse/stadtkonzerte.webp"
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        sizes="(max-width: 820px) 100vw, 350px"
-                    >
-
-                    <div class="article-overlay">
-                        <span class="article-label"></span>
-                        <small class="article-meta"></small>
-                    </div>
-
-                    <span class="play-label"></span>
-
-                    <small>
-                        STADTKONZERTE.CH
-                    </small>
-
-                </a>
-
-            </div>
-
-
-            <!-- KACHEL 08 – TERMINE -->
-
-            <div class="andere-tile tile-termine">
-
-                <span class="tile-label">
-                    termine
-                </span>
-
-                <div class="sub-group" id="acc-termine">
-
-                    <button
-                        class="sub-toggle"
-                        type="button"
-                        aria-expanded="false"
-                        aria-controls="termine-content"
-                    >
-                        <span class="arrow" aria-hidden="true">►</span>
-                        <span>termine anzeigen</span>
-                    </button>
-
-                    <div class="sub-content" id="termine-content" hidden>
-
-                        <div class="termine-responsive">
-
-                            <div class="termine-list" role="table" aria-label="Termine">
-
-                                <div class="termin-row" role="row">
-                                    <div class="datum" role="cell"><time datetime="2027-02-19">19.02.2027</time></div>
-                                    <div class="veranstaltung" role="cell">· Jahrgängerfeier 18ni</div>
-                                    <div class="ort" role="cell">Rapperswil - ZAK · 21:00 Uhr</div>
-                                </div>
-
-                                <div class="termin-row" role="row">
-                                    <div class="datum" role="cell"><time datetime="2026-08-08">08.08.2026</time></div>
-                                    <div class="veranstaltung" role="cell">· Winterthurer Musikfestwochen 2026</div>
-                                    <div class="ort" role="cell">winterthur - theater · 18:00 uhr</div>
-                                </div>
-                                <div class="termin-row" role="row">
-                                    <div class="datum" role="cell"><time datetime="2026-06-26">26.06.2026</time></div>
-                                    <div class="veranstaltung" role="cell">· OYA! OPEN AIR FESTIVAL (gleis19)</div>
-                                    <div class="ort" role="cell">wien · 19:00 uhr</div>
-                                </div>
-                                <div class="termin-row" role="row">
-                                    <div class="datum" role="cell"><time datetime="2026-06-13">13.06.2026</time></div>
-                                    <div class="veranstaltung" role="cell">· jugendfestival 2026 (ZAK)</div>
-                                    <div class="ort" role="cell">jona · 19:00 uhr</div>
-                                </div>
-                                <div class="termin-row" role="row">
-                                    <div class="datum" role="cell"><time datetime="2025-10-10">10.10.2025</time></div>
-                                    <div class="veranstaltung" role="cell">· full HD (grün&amp;gold)</div>
-                                    <div class="ort" role="cell">heidelberg · 21:00 uhr</div>
-                                </div>
-                                <div class="termin-row" role="row">
-                                    <div class="datum" role="cell"><time datetime="2025-09-20">20.09.2025</time></div>
-                                    <div class="veranstaltung" role="cell">· kinder- und jugendarbeitsfest (feuerwehr rüti)</div>
-                                    <div class="ort" role="cell">rüti · 18:00 uhr</div>
-                                </div>
-                                <div class="termin-row" role="row">
-                                    <div class="datum" role="cell"><time datetime="2025-08-02">02.08.2025</time></div>
-                                    <div class="veranstaltung" role="cell">· oya open air (gleis19) (abgesagt)</div>
-                                    <div class="ort" role="cell">wien · 20:00 uhr</div>
-                                </div>
-                                <div class="termin-row" role="row">
-                                    <div class="datum" role="cell"><time datetime="2025-06-28">28.06.2025</time></div>
-                                    <div class="veranstaltung" role="cell">· booted up open air (gleis19)</div>
-                                    <div class="ort" role="cell">wien · 20:30 uhr</div>
-                                </div>
-                                <div class="termin-row" role="row">
-                                    <div class="datum" role="cell"><time datetime="2025-06-13">13.06.2025</time></div>
-                                    <div class="veranstaltung" role="cell">· jugendfestival 2025 (ZAK)</div>
-                                    <div class="ort" role="cell">jona · 20:00 uhr</div>
-                                </div>
-                                <div class="termin-row" role="row">
-                                    <div class="datum" role="cell"><time datetime="2024-07-10">10.07.2024</time></div>
-                                    <div class="veranstaltung" role="cell">· rap city contest (openair frauenfeld)</div>
-                                    <div class="ort" role="cell">frauenfeld · 17:15 uhr</div>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- KACHEL 09 – KONTAKT -->
-
+            <!-- Music for All -->
             <a
-                class="andere-tile tile-contact"
-                href="kontakt.html"
-                aria-label="Kontakt aufnehmen"
+                class="andere-entry"
+                href="https://musicforall.com.br/conheca-o-introspectivo-single-schotter-de-b3nn3t/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Music for All – SCHOTTER Artikel öffnen"
             >
+                <img
+                    class="andere-entry-image logo-image"
+                    src="assets/presse/musicforall-logo.png"
+                    alt="Music for All"
+                    loading="lazy"
+                    decoding="async"
+                >
 
-                <span class="tile-label">
-                    kontakt
+                <span class="andere-entry-info">
+                    <strong>Music for All</strong>
+                    <small>Entdecken Sie die introspektive Single „SCHOTTER“ von b3nn3t.</small>
                 </span>
+            </a>
 
-                <span class="tile-contact-body">
+            <!-- FREIM TV -->
+            <a
+                class="andere-entry"
+                href="https://freim.tv/umatt-b3nn3t-y-dark-lo-tres-propuestas-que-exploran-los-extremos-del-punk-y-el-hip-hop/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="FREIM TV – Artikel über mfg öffnen"
+            >
+                <img
+                    class="andere-entry-image"
+                    src="assets/presse/freimTv.jpg"
+                    alt="FREIM TV"
+                    loading="lazy"
+                    decoding="async"
+                >
 
-                    <span class="tile-contact-icon" aria-hidden="true">
-                        <svg viewBox="0 0 48 48" width="48" height="48">
-                            <rect x="3" y="9" width="42" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/>
-                            <path d="M5 12 L24 27 L43 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </span>
-
-                    <span class="tile-contact-label">
-                        schreib mir
-                    </span>
-
+                <span class="andere-entry-info">
+                    <strong>FREIM TV</strong>
+                    <small>zu „mfg“</small>
                 </span>
-
             </a>
 
         </div>
+    </div>
+
+
+    <!-- 03 / PRESSE: ARTIKEL -->
+    <div class="andere-tile tile-press-group">
+        <span class="tile-label">presse: artikel</span>
+
+        <div class="andere-stack">
+
+            <!-- Foxfire Magazine -->
+            <a
+                class="andere-entry"
+                href="https://www.foxfiremagazine.com/2026/11/b3nn3t-capture-beautiful-mess-of-youth.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Foxfire Magazine Artikel öffnen"
+            >
+                <img
+                    class="andere-entry-image"
+                    src="assets/presse/foxfiremagazine.jpg"
+                    alt="Foxfire Magazine"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+                <span class="andere-entry-info">
+                    <strong>Foxfire Magazine</strong>
+                    <small>November 2026</small>
+                    <small>capture the beautiful mess of youth in recent release wegwerfkamera.</small>
+                </span>
+            </a>
+
+            <!-- Frontstage -->
+            <a
+                class="andere-entry"
+                href="https://frontstage-magazine.de/2026/04/15/b3nn3t-veroeffentlicht-neue-single-3-4-zwischen-leere-melancholie-und-moderner-indie-aesthetik/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Frontstage Artikel über 3/4 öffnen"
+            >
+                <img
+                    class="andere-entry-image"
+                    src="assets/gesehen/reel8.avif"
+                    alt="Frontstage Magazine"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+                <span class="andere-entry-info">
+                    <strong>Frontstage Magazine</strong>
+                    <small>April 2026</small>
+                    <small>3/4 zwischen Leere, Melancholie und moderner Indie-Ästhetik</small>
+                </span>
+            </a>
+
+        </div>
+    </div>
+
+
+    <!-- 04 / RADIO -->
+    <div class="andere-tile tile-radio">
+        <span class="tile-label">radio</span>
+
+        <div class="andere-stack">
+
+            <button
+                class="andere-entry andere-entry-button radio-card"
+                id="article-radio"
+                type="button"
+                aria-label="The Weekly Catch – Radio Feature abspielen"
+            >
+                <img
+                    class="andere-entry-image contain-image"
+                    src="assets/radio/weekly-catch-small.webp"
+                    alt="The Weekly Catch"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+                <span class="andere-entry-info">
+                    <strong>The Weekly Catch</strong>
+                    <small>KSKQ 89.5 FM</small>
+                    <small>2. September 2026</small>
+                    <small>desigual</small>
+                    <small class="radio-play-state">▶ abspielen</small>
+                </span>
+            </button>
+
+        </div>
+    </div>
+
+
+    <!-- 05 / LIVE -->
+    <div class="andere-tile tile-press-group">
+        <span class="tile-label">live</span>
+
+        <div class="andere-stack">
+
+            <!-- Winterthurer Musikfestwochen -->
+            <a
+                class="andere-entry"
+                href="https://musikfestwochen.ch/acts/b3nn3t/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Winterthurer Musikfestwochen öffnen"
+            >
+                <img
+                    class="andere-entry-image"
+                    src="assets/gesehen/reel-winti.avif"
+                    alt="Winterthurer Musikfestwochen"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+                <span class="andere-entry-info">
+                    <strong>Winterthurer Musikfestwochen</strong>
+                    <small>2026 · b3nn3t</small>
+                </span>
+            </a>
+
+            <!-- Stadtkonzerte -->
+            <a
+                class="andere-entry"
+                href="https://stadtkonzerte.ch/artists/b3nn3t"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Stadtkonzerte öffnen"
+            >
+                <img
+                    class="andere-entry-image logo-image"
+                    src="/assets/presse/stadtkonzerte.webp"
+                    alt="Stadtkonzerte"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+                <span class="andere-entry-info">
+                    <strong>Stadtkonzerte</strong>
+                    <small>b3nn3t</small>
+                </span>
+            </a>
+
+        </div>
+    </div>
+
+
+    <!-- 06 / TERMINE -->
+    <div class="andere-tile tile-termine">
+        <span class="tile-label">termine</span>
+
+        <div class="sub-group" id="acc-termine">
+
+            <button
+                class="sub-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="termine-content"
+            >
+                <span class="arrow" aria-hidden="true">►</span>
+                <span>termine anzeigen</span>
+            </button>
+
+            <div class="sub-content" id="termine-content" hidden>
+                <div class="termine-responsive">
+
+                    <div class="termine-list" role="table" aria-label="Termine">
+
+                        <div class="termin-row" role="row">
+                            <div class="datum" role="cell"><time datetime="2027-02-19">19.02.2027</time></div>
+                            <div class="veranstaltung" role="cell">· Jahrgängerfeier 18ni</div>
+                            <div class="ort" role="cell">Rapperswil - ZAK · 21:00 Uhr</div>
+                        </div>
+
+                        <div class="termin-row" role="row">
+                            <div class="datum" role="cell"><time datetime="2026-08-08">08.08.2026</time></div>
+                            <div class="veranstaltung" role="cell">· Winterthurer Musikfestwochen 2026</div>
+                            <div class="ort" role="cell">winterthur - theater · 18:00 uhr</div>
+                        </div>
+
+                        <div class="termin-row" role="row">
+                            <div class="datum" role="cell"><time datetime="2026-06-26">26.06.2026</time></div>
+                            <div class="veranstaltung" role="cell">· OYA! OPEN AIR FESTIVAL (gleis19)</div>
+                            <div class="ort" role="cell">wien · 19:00 uhr</div>
+                        </div>
+
+                        <div class="termin-row" role="row">
+                            <div class="datum" role="cell"><time datetime="2026-06-13">13.06.2026</time></div>
+                            <div class="veranstaltung" role="cell">· jugendfestival 2026 (ZAK)</div>
+                            <div class="ort" role="cell">jona · 19:00 uhr</div>
+                        </div>
+
+                        <div class="termin-row" role="row">
+                            <div class="datum" role="cell"><time datetime="2025-10-10">10.10.2025</time></div>
+                            <div class="veranstaltung" role="cell">· full HD (grün&amp;gold)</div>
+                            <div class="ort" role="cell">heidelberg · 21:00 uhr</div>
+                        </div>
+
+                        <div class="termin-row" role="row">
+                            <div class="datum" role="cell"><time datetime="2025-09-20">20.09.2025</time></div>
+                            <div class="veranstaltung" role="cell">· kinder- und jugendarbeitsfest (feuerwehr rüti)</div>
+                            <div class="ort" role="cell">rüti · 18:00 uhr</div>
+                        </div>
+
+                        <div class="termin-row" role="row">
+                            <div class="datum" role="cell"><time datetime="2025-08-02">02.08.2025</time></div>
+                            <div class="veranstaltung" role="cell">· oya open air (gleis19) (abgesagt)</div>
+                            <div class="ort" role="cell">wien · 20:00 uhr</div>
+                        </div>
+
+                        <div class="termin-row" role="row">
+                            <div class="datum" role="cell"><time datetime="2025-06-28">28.06.2025</time></div>
+                            <div class="veranstaltung" role="cell">· booted up open air (gleis19)</div>
+                            <div class="ort" role="cell">wien · 20:30 uhr</div>
+                        </div>
+
+                        <div class="termin-row" role="row">
+                            <div class="datum" role="cell"><time datetime="2025-06-13">13.06.2025</time></div>
+                            <div class="veranstaltung" role="cell">· jugendfestival 2025 (ZAK)</div>
+                            <div class="ort" role="cell">jona · 20:00 uhr</div>
+                        </div>
+
+                        <div class="termin-row" role="row">
+                            <div class="datum" role="cell"><time datetime="2024-07-10">10.07.2024</time></div>
+                            <div class="veranstaltung" role="cell">· rap city contest (openair frauenfeld)</div>
+                            <div class="ort" role="cell">frauenfeld · 17:15 uhr</div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 07 / KONTAKT -->
+    <a
+        class="andere-tile tile-contact"
+        href="kontakt.html"
+        aria-label="Kontakt aufnehmen"
+    >
+        <span class="tile-label">kontakt</span>
+
+        <span class="tile-contact-body">
+            <span class="tile-contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="48" height="48">
+                    <rect x="3" y="9" width="42" height="30"
+                          rx="4" fill="none"
+                          stroke="currentColor" stroke-width="2.4"/>
+                    <path d="M5 12 L24 27 L43 12"
+                          fill="none" stroke="currentColor"
+                          stroke-width="2.4"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+            </span>
+
+            <span class="tile-contact-label">
+                schreib mir
+            </span>
+        </span>
+    </a>
+
+</div>
 
     </div>
 
@@ -4543,7 +4586,33 @@ if (radioCard && radioAudio) {
     });
 
 }
+/* =========================================
+   RADIO / PLAY-PAUSE ANZEIGE
+========================================= */
 
+if (radioCard && radioAudio) {
+
+    const radioState = radioCard.querySelector(
+        ".radio-play-state"
+    );
+
+    function updateRadioState() {
+
+        if (!radioState) return;
+
+        radioState.textContent = radioAudio.paused
+            ? "▶ abspielen"
+            : "Ⅱ pausieren";
+
+    }
+
+    radioAudio.addEventListener("play", updateRadioState);
+    radioAudio.addEventListener("pause", updateRadioState);
+    radioAudio.addEventListener("ended", updateRadioState);
+
+    updateRadioState();
+
+}
 
 /* =========================================================
    SEITE 2 – TERMINE AKKORDEON
@@ -4853,7 +4922,48 @@ if (videoModal) {
 
 }
 
+/* =========================================
+   DIE ANDERE / VERTIKALES SCROLLEN
+   INNERHALB DER THEMENKACHELN
+========================================= */
 
+document.querySelectorAll(".andere-stack").forEach((stack) => {
+
+    // Mausrad und vertikale Trackpad-Bewegung
+    stack.addEventListener("wheel", (event) => {
+
+        // Horizontale Trackpad-Bewegung weiterhin
+        // an die horizontale Kachelreihe übergeben.
+        if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+            return;
+        }
+
+        // Verhindert einen Seitenwechsel über
+        // die bestehende Spalt-Navigation.
+        event.preventDefault();
+        event.stopPropagation();
+
+        // Innerhalb der Beitragsliste scrollen.
+        const delta = event.deltaMode === 1
+            ? event.deltaY * 16
+            : event.deltaMode === 2
+                ? event.deltaY * stack.clientHeight
+                : event.deltaY;
+
+        stack.scrollTop += delta;
+
+    }, { passive: false });
+
+
+    // Touch: natives vertikales Scrollen behalten,
+    // aber die globale Seitenwechsel-Geste stoppen.
+    stack.addEventListener("touchmove", (event) => {
+
+        event.stopPropagation();
+
+    }, { passive: true });
+
+});
 /* =========================================================
    SEITE 2 – HORIZONTALES SCROLLEN DER KACHELN
 
