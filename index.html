@@ -2843,8 +2843,8 @@ body {
         height: 110px;
     }
 }
-  /* =========================================
-   ÜBER MICH / VERTIKALES SCROLLEN
+/* =========================================
+   ÜBER MICH / TOUCH IN BEIDE RICHTUNGEN
 ========================================= */
 
 .andere-tile.tile-about {
@@ -2853,14 +2853,30 @@ body {
 
     min-height: 0;
 
-    overscroll-behavior: contain;
+    overscroll-behavior-y: contain;
     -webkit-overflow-scrolling: touch;
-    touch-action: pan-y;
+
+    /* Horizontale und vertikale Gesten erlauben */
+    touch-action: auto;
 
     scrollbar-width: thin;
     scrollbar-color: rgba(17,17,17,.5) transparent;
 }
+/* Wischgesten auch direkt auf Text und Emoji */
 
+.tile-about #about-typewriter,
+.tile-about .type-line,
+.tile-about .about-emoji,
+.tile-about .tile-label {
+    touch-action: auto;
+}
+
+/* Verhindert versehentliches Markieren beim Wischen */
+
+.tile-about {
+    -webkit-user-select: none;
+    user-select: none;
+}
 /* Typewriter-Text darf vollständig wachsen */
 
 .tile-about #about-typewriter {
